@@ -1,0 +1,33 @@
+# CCS managed-build extension: include the new module with existing generated
+# makefiles too. After CCS regenerates its source lists, do not add it twice.
+ifeq ($(filter ./hardware/pfc_adc.obj hardware/pfc_adc.obj,$(subst ",,$(OBJS))),)
+OBJS += ./hardware/pfc_adc.obj
+ORDERED_OBJS += "./hardware/pfc_adc.obj"
+C_DEPS += ./hardware/pfc_adc.d
+endif
+
+ifeq ($(filter ./hardware/pr.obj hardware/pr.obj,$(subst ",,$(OBJS))),)
+OBJS += ./hardware/pr.obj
+ORDERED_OBJS += "./hardware/pr.obj"
+C_DEPS += ./hardware/pr.d
+endif
+
+ifeq ($(filter ./hardware/uart.obj hardware/uart.obj,$(subst \",,$(OBJS))),)
+OBJS += ./hardware/uart.obj
+ORDERED_OBJS += "./hardware/uart.obj"
+C_DEPS += ./hardware/uart.d
+endif
+
+ifeq ($(filter ./hardware/ctrl.obj hardware/ctrl.obj,$(subst ",,$(OBJS))),)
+OBJS += ./hardware/ctrl.obj
+ORDERED_OBJS += "./hardware/ctrl.obj"
+C_DEPS += ./hardware/ctrl.d
+endif
+
+# Old generated dependency lists do not know the new shared calibration header.
+.DEFAULT_GOAL := all
+hardware/pfc_adc.obj hardware/pfc.obj hardware/app_ui.obj main.obj: ../hardware/pfc_adc.h
+hardware/pr.obj hardware/inverter.obj: ../hardware/pr.h
+hardware/ctrl.obj hardware/inverter.obj: ../hardware/ctrl.h
+hardware/uart.obj main.obj: ../hardware/uart.h ../app_config.h
+main.obj: ../hardware/inverter.h

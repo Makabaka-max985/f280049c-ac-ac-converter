@@ -1,0 +1,8 @@
+/CPU1_FLASH/
+/CPU1_RAM/
+/CPU1_LAUNCHXL_FLASH/
+/CPU1_LAUNCHXL_RAM/
+/.clangd
+/.theia/
+/.settings/
+/device/driverlib/
